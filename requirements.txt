@@ -1,0 +1,9 @@
+robomimic>=0.3.0
+torch>=1.12.0
+numpy>=1.22.0
+h5py>=3.7.0
+imageio>=2.22.0
+tensorboard>=2.11.0
+psutil>=5.9.0
+pyyaml>=6.0
+tqdm>=4.64.0

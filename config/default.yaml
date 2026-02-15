@@ -1,0 +1,74 @@
+# Default Training Configuration
+# ================================
+# This YAML config is used to generate a robomimic-compatible JSON config.
+# For direct JSON config usage, see config/experiments/ for examples.
+
+# Algorithm selection
+# Supported: bc, bc_rnn, bcq, cql, iql, td3_bc, hbc, iris, diffusion_policy
+algo_name: bc
+
+# Experiment settings
+experiment:
+  name: "default_training_run"
+  validate: true
+  logging:
+    terminal_output_to_txt: true
+    log_tb: true              # Enable TensorBoard logging
+    log_wandb: false          # Enable Weights & Biases logging
+    wandb_proj_name: "robomimic"
+  save:
+    enabled: true
+    every_n_seconds: null
+    every_n_epochs: 50        # Save checkpoint every N epochs
+    epochs: []                # Save on these specific epochs
+    on_best_validation: false
+    on_best_rollout_return: false
+    on_best_rollout_success_rate: true
+  epoch_every_n_steps: 100    # Gradient steps per epoch (null = full dataset)
+  validation_epoch_every_n_steps: 10
+  rollout:
+    enabled: true
+    n: 50                     # Number of rollout episodes
+    horizon: 400              # Max environment steps per rollout
+    rate: 50                  # Rollout every N epochs
+    warmstart: 0              # Wait N epochs before first rollout
+    terminate_on_success: true
+  render_video: true
+  video_skip: 5
+
+# Training settings
+train:
+  data: null                  # Path to HDF5 dataset (REQUIRED)
+  output_dir: "./trained_models"
+  num_data_workers: 0         # 0 for low-dim, 2 for image datasets
+  hdf5_cache_mode: "all"      # "all", "low_dim", or null
+  hdf5_normalize_obs: false
+  hdf5_filter_key: "train"
+  hdf5_validation_filter_key: "valid"
+  seq_length: 1               # Sequence length (10 for RNN, 1 for MLP)
+  batch_size: 100
+  num_epochs: 2000
+  seed: 1
+  cuda: true
+
+# Observation modalities
+observation:
+  modalities:
+    obs:
+      low_dim:
+        - "robot0_eef_pos"
+        - "robot0_eef_quat"
+        - "robot0_gripper_qpos"
+        - "object"
+      rgb: []
+      depth: []
+      scan: []
+    goal:
+      low_dim: []
+      rgb: []
+  encoder:
+    rgb:
+      core_class: "VisualCore"
+      backbone_class: "ResNet18Conv"
+      pool_class: "SpatialSoftmax"
+      feature_dimension: 64
